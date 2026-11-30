@@ -7,6 +7,22 @@ The original JavaScript APIs remain local and retain their result shape and sync
 > [!IMPORTANT]
 > The legacy implementation is a **partial Schematron interpreter**, with no XSD validation. Installing the modern package does not turn `validate()` into the full service engine. Use `createClient()` for the modern pipeline.
 
+## Upgrade from version 1
+
+1. Use Node **22.12.0 or newer**. Check your local and CI runtimes with `node --version`.
+2. Install the latest stable package explicitly:
+
+   ```sh
+   npm install cda-schematron-validator@latest
+   npm ls cda-schematron-validator
+   ```
+
+3. Commit the updated `package.json` and lockfile, then run your application's tests. Existing `^1.x` dependency ranges and lockfiles do not automatically adopt the new major release through `npm update`.
+4. Keep existing legacy calls if you need their synchronous/Promise result contracts. Review the [correctness fixes](#correctness-fixes-in-version-2), which can change previously incorrect validation results.
+5. To use the modern engine, follow [the service migration steps](#move-to-the-modern-pipeline) and [terminology setup](terminology.md). The container is distributed separately; installing npm alone does not provide XSD validation or launch the service.
+
+Older integrations that cannot meet the Node requirement can explicitly retain `cda-schematron-validator@1.1.12`. Legacy versions remain downloadable. If npm displays a legacy-version deprecation notice, use this guide to plan the upgrade; the notice does not change your installed dependencies. See the [2.0.0 release notes](release-2.0.0.md).
+
 ## Exports preserved
 
 | Export | Behavior |
