@@ -20,6 +20,15 @@ The pipeline is **pinned XSD and Schematron with reviewed supplements**. It is n
 
 ## Upgrade requirements
 
+To upgrade from version 1, use Node **22.12.0 or newer** and explicitly install the latest stable package:
+
+```sh
+npm install cda-schematron-validator@latest
+npm ls cda-schematron-validator
+```
+
+Commit the updated dependency manifest and lockfile, then run your application's tests. Ordinary `npm update` respects an existing `^1.x` range and does not adopt version 2. The [migration guide](legacy-api.md#upgrade-from-version-1) covers preserved APIs, correctness changes and the separate service setup. Legacy versions remain downloadable for integrations that need them. An npm deprecation notice encourages migration without changing installed dependencies.
+
 The npm package requires **Node 22.12+**. Local service builds require **JDK 25**; running the container requires no host Java. Existing legacy calls keep their synchronous/Promise contracts but remain a partial Schematron interpreter without XSD validation.
 
 **Operator** means the person or organization running the validator: you locally, or your administrator/IT team in a hosted deployment. **Operator-supplied terminology** means source-publisher vocabulary files that this administrator obtains and installs locally; it does not mean patient data. These files are separate from the public application image and npm package.
