@@ -410,7 +410,7 @@ public final class ValidationEngine {
         boolean complete = executed && coverageComplete && !truncated && findings.stream().noneMatch(f -> "coverage".equals(f.get("stage")));
         var result = new LinkedHashMap<String, Object>();
         result.put("requestId", UUID.randomUUID().toString());
-        result.put("applicationVersion", "2.0.0");
+        result.put("applicationVersion", "2.0.1");
         result.put("status", errors > 0 ? "invalid" : complete ? "valid" : "incomplete");
         result.put("validationComplete", complete);
         result.put("validationScope", "Selected pinned XSD/Schematron profile and reviewed supplements; not full FHIR StructureDefinition validation or clinical certification");

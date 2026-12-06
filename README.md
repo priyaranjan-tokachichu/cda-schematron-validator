@@ -14,10 +14,39 @@
 
 </div>
 
+![CDA Validator workspace with synthetic XML and C-CDA 5.0 validation settings](docs/images/validation-workspace.jpg)
+
+*The browser workspace in version 2.0.0. The synthetic example intentionally contains errors; no real patient information is shown.*
+
+<details>
+<summary><strong>See the validation findings</strong></summary>
+
+![Validation results showing error and warning counts, completed stages, and XSD and Schematron findings with line links](docs/images/validation-findings.jpg)
+
+Findings include the validation stage, rule identifier where available, and links to the XML location. Completed stages mean the checks ran; inspect the report status and coverage before treating a document as valid.
+
+</details>
+
 ---
 
 > [!NOTE]
-> **Version 2.0.0.** The container provides the validation API and browser UI. npm retains legacy APIs plus a typed HTTP client and CLI (Node 22.12+). Install the stable package without a preview tag. The validation scope is pinned XSD/Schematron with reviewed supplements; full FHIR model validation and clinical certification are outside that scope. See [coverage](docs/coverage.md) and the [release notes](https://github.com/priyaranjan-tokachichu/cda-schematron-validator/releases/tag/v2.0.0).
+> **Version 2.0.1.** The container provides the validation API and browser UI. npm retains legacy APIs plus a typed HTTP client and CLI (Node 22.12+). Install the stable package without a preview tag. The validation scope is pinned XSD/Schematron with reviewed supplements; full FHIR model validation and clinical certification are outside that scope. See [coverage](docs/coverage.md) and the [release notes](https://github.com/priyaranjan-tokachichu/cda-schematron-validator/releases/tag/v2.0.1).
+
+The [2.0.1 patch](docs/release-2.0.1.md) fixes malformed-XML handling in the legacy APIs.
+
+## Upgrade from version 1
+
+Use **Node 22.12.0 or newer**, then explicitly select the latest stable release:
+
+```sh
+node --version
+npm install cda-schematron-validator@latest
+npm ls cda-schematron-validator
+```
+
+Commit the updated `package.json` and lockfile, then run your application's tests. A dependency range such as `^1.1.12` stays on version 1 with ordinary `npm update`; the explicit install above updates that range. Use `npm outdated` to check for newer releases.
+
+The seven legacy JavaScript exports remain available, including synchronous and Promise-based validation. They run locally without Docker and remain a partial Schematron interpreter. Correctness fixes can change previously incorrect results. For the modern XSD/Schematron pipeline, run the separate container and use `createClient()` or the CLI; installing npm alone does not start the service. See the [migration guide](docs/legacy-api.md#upgrade-from-version-1), [release notes](docs/release-2.0.0.md) and [terminology setup](docs/terminology.md).
 
 <table>
 <tr>
