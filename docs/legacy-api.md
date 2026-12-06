@@ -53,6 +53,8 @@ console.log(result.errorCount, result.errors);
 
 Legacy calls accept XML/Schematron strings or file paths. `schematron` may be `null` when `options.parsedSchematronMap` is supplied. Unlike the modern service, legacy findings may include XML snippets.
 
+**Since 2.0.1:** malformed document or Schematron XML throws a `SyntaxError` in `validate()` and rejects the async/batch Promises. DTD declarations are unsupported and rejected. Malformed external-resource XML is reported as an ignored check with a parsing error. The APIs no longer accept parser-repaired XML as an apparent pass. See the [patch release notes](release-2.0.1.md), including the boundary for caller-parsed DOMs.
+
 ## Results and options
 
 Results retain `errorCount`, `warningCount`, `ignoredCount`, `errors`, `warnings`, and `ignored`. Ignored findings should be reviewed when assessing interpreter coverage; a zero error count does not establish full CDA conformance.

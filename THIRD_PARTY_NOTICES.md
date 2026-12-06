@@ -2,6 +2,8 @@
 
 This product includes software developed by Health Level Seven.
 
+The npm package uses @xmldom/xmldom (MIT), xpath (MIT), saxes 6.0.0 (ISC), and xmlchars (MIT). Their license texts are distributed with the installed dependencies. saxes checks XML well-formedness before the legacy DOM-based Schematron interpreter runs.
+
 The Java service uses Saxon-HE (Mozilla Public License 2.0), SchXslt by David Maus (MIT), Gson by Google (Apache License 2.0), XML Resolver (Apache License 2.0), Error Prone annotations by Google (Apache License 2.0), and the FHIR UCUM Java library 1.0.10 (BSD 3-Clause, copyright Health Intersections Pty Ltd). Full license texts are included in `licenses/` in the source and runtime image; notice resources present in dependency JARs are retained where supplied. No upstream source modifications are distributed.
 
 Saxon-HE 12.9 source code is available at https://repo.maven.apache.org/maven2/net/sf/saxon/Saxon-HE/12.9/Saxon-HE-12.9-sources.jar under MPL 2.0. SchXslt 1.10.1 sources are available at https://repo.maven.apache.org/maven2/name/dmaus/schxslt/schxslt/1.10.1/schxslt-1.10.1-sources.jar. Other dependency sources are available from the exact coordinates in `service/pom.xml` through Maven Central. XML Resolver's bundled W3C resource notice is included in the runtime JAR at `org/xmlresolver/notices/w3c-license.txt`.

@@ -30,7 +30,9 @@ Findings include the validation stage, rule identifier where available, and link
 ---
 
 > [!NOTE]
-> **Version 2.0.0.** The container provides the validation API and browser UI. npm retains legacy APIs plus a typed HTTP client and CLI (Node 22.12+). Install the stable package without a preview tag. The validation scope is pinned XSD/Schematron with reviewed supplements; full FHIR model validation and clinical certification are outside that scope. See [coverage](docs/coverage.md) and the [release notes](https://github.com/priyaranjan-tokachichu/cda-schematron-validator/releases/tag/v2.0.0).
+> **Version 2.0.1.** The container provides the validation API and browser UI. npm retains legacy APIs plus a typed HTTP client and CLI (Node 22.12+). Install the stable package without a preview tag. The validation scope is pinned XSD/Schematron with reviewed supplements; full FHIR model validation and clinical certification are outside that scope. See [coverage](docs/coverage.md) and the [release notes](https://github.com/priyaranjan-tokachichu/cda-schematron-validator/releases/tag/v2.0.1).
+
+The [2.0.1 patch](docs/release-2.0.1.md) fixes malformed-XML handling in the legacy APIs.
 
 ## Upgrade from version 1
 
